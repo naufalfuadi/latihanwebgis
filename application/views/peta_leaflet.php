@@ -3,7 +3,11 @@
 </div>
 
 <script>  
-  var culinary = new L.LayerGroup(); 
+  var kuliner = new L.LayerGroup(); 
+  var jalan = new L.LayerGroup(); 
+  var tangerangselatan = new L.LayerGroup(); 
+  var ciputattimur = new L.LayerGroup(); 
+  var rempoa = new L.LayerGroup(); 
 
   var map = L.map('map', {  
     center: [-1.7912604466772375, 116.42311966554416],  
@@ -40,8 +44,16 @@
   };
 
   var groupedOverlays = { 
-    "Peta Dasar":{ 
-      'Kuliner Rempoa': culinary
+    "Data Kuliner":{ 
+      'Kuliner Rempoa': kuliner,
+    },
+    "Jaringan Jalan":{ 
+      'Jalan Tangerang Selatan': jalan,
+    },
+    "Batas Administrasi":{ 
+      'Tangerang Selatan': tangerangselatan,
+      'Ciputat Timur': ciputattimur,
+      'Rempoa': rempoa,
     }  
   }; 
 
@@ -109,17 +121,209 @@
   north.addTo(map); 
 
   $.getJSON("<?=base_url()?>assets/data-kuliner.geojson",function(data){  
-    var ratIcon = L.icon({ 
-      iconUrl: '<?=base_url()?>assets/marker.png', 
-      iconSize: [12,10] 
-    });  
+    var markerMie = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-1.png',
+        iconSize: [20, 25]
+    });
+
+    var markerBakso = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-2.png',
+        iconSize: [20, 25]
+    });
+
+    var markerSeafood = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-3.png',
+        iconSize: [20, 25]
+    });
+
+    var markerSoto = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-4.png',
+        iconSize: [20, 25]
+    });
+
+    var markerPempek = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-5.png',
+        iconSize: [20, 25]
+    });
+
+    var markerKafe = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-6.png',
+        iconSize: [20, 25]
+    });
+
+    var markerAyam = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-7.png',
+        iconSize: [20, 25]
+    });
+
+    var markerEsKrim = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker-8.png',
+        iconSize: [20, 25]
+    });
+
+    var markerLainnya = L.icon({
+        iconUrl: '<?=base_url()?>assets/marker.png',
+        iconSize: [20, 25]
+    });
+
     L.geoJson(data,{ 
-      pointToLayer: function(feature,latlng){ 
-        var marker = L.marker(latlng,{icon: ratIcon});
-        marker.bindPopup(feature.properties.nama_kuliner); 
+      pointToLayer: function(feature, latlng){ 
+        var kategori = feature.properties.kategori;
+        var icon;
+
+        if (kategori == "Mie") {
+            icon = markerMie;
+        } else if (kategori == "Bakso") {
+            icon = markerBakso;
+        } else if (kategori == "Seafood") {
+            icon = markerSeafood;
+        } else if (kategori == "Soto") {
+            icon = markerSoto;
+        } else if (kategori == "Pempek") {
+            icon = markerPempek;
+        } else if (kategori == "Kafe") {
+            icon = markerKafe;
+        } else if (kategori == "Nasi & Ayam") {
+            icon = markerAyam;
+        } else if (kategori == "Es Krim & Minuman") {
+            icon = markerEsKrim;
+        } else {
+            icon = markerLainnya;
+        }
+
+        var marker = L.marker(latlng,{icon: icon});
+        marker.bindPopup(
+          "<b>" + feature.properties.nama_kuliner + "</b><br>" +
+          "Kategori: " + feature.properties.kategori
+        ); 
         
         return marker;  
       } 
-    }).addTo(culinary);  
+    }).addTo(kuliner);  
   });
+
+  $.getJSON("<?=base_url()?>/assets/jalan-tangerangselatan.geojson",function(kode){  
+    L.geoJson( kode, {  
+      style: function(feature){  
+        var color,  
+        kode = feature.properties.kode;  
+        if ( kode < 2 ) color = "#f2051d";  
+        else if ( kode > 0 ) color = "#f2051d";  
+        else color = "#f2051d"; // no data  
+        return { color: "#999", weight: 5, color: color, fillOpacity: .8 };  
+      },  
+      onEachFeature: function( feature, layer ){  
+        layer.bindPopup(feature.properties.REMARK)  
+      } 
+    }).addTo(jalan);  
+  }); 
+
+  $.getJSON("<?=base_url()?>/assets/poly-tangerangselatan.geojson",function(kode){ 
+    L.geoJson( kode, { 
+      style: function(feature){ 
+        var fillColor, 
+            kode = feature.properties.kode; 
+        if ( kode > 21 ) fillColor = "#006837";       
+        else if (kode>20) fillColor="#fec44f" 
+        else if (kode>19) fillColor="#c2e699" 
+        else if (kode>18) fillColor="#fee0d2" 
+        else if (kode>17) fillColor="#756bb1" 
+        else if (kode>16) fillColor="#8c510a" 
+        else if (kode>15) fillColor="#01665e" 
+        else if (kode>14) fillColor="#e41a1c" 
+        else if (kode>13) fillColor="#636363" 
+        else if (kode>12) fillColor= "#762a83" 
+        else if (kode>11) fillColor="#1b7837" 
+        else if (kode>10) fillColor="#d53e4f" 
+        else if (kode>9) fillColor="#67001f" 
+        else if (kode>8) fillColor="#c994c7" 
+        else if (kode>7) fillColor="#fdbb84" 
+        else if (kode>6) fillColor="#dd1c77" 
+        else if (kode>5) fillColor="#3182bd" 
+        else if ( kode > 4 ) fillColor ="#f03b20" 
+        else if ( kode > 3 ) fillColor = "#31a354"; 
+        else if ( kode > 2 ) fillColor = "#78c679"; 
+        else if ( kode > 1 ) fillColor = "#c2e699"; 
+        else if ( kode > 0 ) fillColor = "#ffffcc"; 
+        else fillColor = "#f7f7f7";  // no data 
+        return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
+      }, 
+      onEachFeature: function( feature, layer ){ 
+        layer.bindPopup("Kota " + feature.properties.nama_kota) 
+      } 
+    }).addTo(tangerangselatan); 
+  }); 
+
+  $.getJSON("<?=base_url()?>/assets/poly-ciputattimur.geojson",function(kode){ 
+    L.geoJson( kode, { 
+      style: function(feature){ 
+        var fillColor, 
+            kode = feature.properties.kode; 
+        if ( kode > 21 ) fillColor = "#006837";       
+        else if (kode>20) fillColor="#fec44f" 
+        else if (kode>19) fillColor="#c2e699" 
+        else if (kode>18) fillColor="#fee0d2" 
+        else if (kode>17) fillColor="#756bb1" 
+        else if (kode>16) fillColor="#8c510a" 
+        else if (kode>15) fillColor="#01665e" 
+        else if (kode>14) fillColor="#e41a1c" 
+        else if (kode>13) fillColor="#636363" 
+        else if (kode>12) fillColor= "#762a83" 
+        else if (kode>11) fillColor="#1b7837" 
+        else if (kode>10) fillColor="#d53e4f" 
+        else if (kode>9) fillColor="#67001f" 
+        else if (kode>8) fillColor="#c994c7" 
+        else if (kode>7) fillColor="#fdbb84" 
+        else if (kode>6) fillColor="#dd1c77" 
+        else if (kode>5) fillColor="#3182bd" 
+        else if ( kode > 4 ) fillColor ="#f03b20" 
+        else if ( kode > 3 ) fillColor = "#31a354"; 
+        else if ( kode > 2 ) fillColor = "#78c679"; 
+        else if ( kode > 1 ) fillColor = "#c2e699"; 
+        else if ( kode > 0 ) fillColor = "#ffffcc"; 
+        else fillColor = "#f7f7f7";  // no data 
+        return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
+      }, 
+      onEachFeature: function( feature, layer ){ 
+        layer.bindPopup("Kecamatan " + feature.properties.nama_kec) 
+      } 
+    }).addTo(ciputattimur); 
+  }); 
+
+  $.getJSON("<?=base_url()?>/assets/poly-rempoa.geojson",function(kode){ 
+    L.geoJson( kode, { 
+      style: function(feature){ 
+        var fillColor, 
+            kode = feature.properties.kode; 
+        if ( kode > 21 ) fillColor = "#006837";       
+        else if (kode>20) fillColor="#fec44f" 
+        else if (kode>19) fillColor="#c2e699" 
+        else if (kode>18) fillColor="#fee0d2" 
+        else if (kode>17) fillColor="#756bb1" 
+        else if (kode>16) fillColor="#8c510a" 
+        else if (kode>15) fillColor="#01665e" 
+        else if (kode>14) fillColor="#e41a1c" 
+        else if (kode>13) fillColor="#636363" 
+        else if (kode>12) fillColor= "#762a83" 
+        else if (kode>11) fillColor="#1b7837" 
+        else if (kode>10) fillColor="#d53e4f" 
+        else if (kode>9) fillColor="#67001f" 
+        else if (kode>8) fillColor="#c994c7" 
+        else if (kode>7) fillColor="#fdbb84" 
+        else if (kode>6) fillColor="#dd1c77" 
+        else if (kode>5) fillColor="#3182bd" 
+        else if ( kode > 4 ) fillColor ="#f03b20" 
+        else if ( kode > 3 ) fillColor = "#31a354"; 
+        else if ( kode > 2 ) fillColor = "#78c679"; 
+        else if ( kode > 1 ) fillColor = "#c2e699"; 
+        else if ( kode > 0 ) fillColor = "#ffffcc"; 
+        else fillColor = "#f7f7f7";  // no data 
+        return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
+      }, 
+      onEachFeature: function( feature, layer ){ 
+        layer.bindPopup("Kelurahan " + feature.properties.nama_kel) 
+      } 
+    }).addTo(rempoa); 
+  }); 
+
 </script> 
