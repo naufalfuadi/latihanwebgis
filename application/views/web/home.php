@@ -4,6 +4,8 @@
 	<meta charset="utf-8">
 
 	<title>Kuliner Rempoa</title>
+	<link rel="icon" type="image/x-icon" href="<?=base_url()?>assets/web/images/favicon.ico">
+
 	<meta name="keywords" content="">
 	<meta name="description" content="">
     <meta name="author" content="templatemo">
@@ -42,7 +44,7 @@
 			</div>
 			<div class="collapse navbar-collapse">
 				<ul class="nav navbar-nav navbar-right">
-					<li><a href="#home" class="smoothScroll">HOME</a></li>					<
+					<li><a href="#home" class="smoothScroll">HOME</a></li>
 					<li><a href="#about" class="smoothScroll">ABOUT</a></li>
 					<li><a href="#important" class="smoothScroll">MAP</a></li>
 					<li><a href="#gallery" class="smoothScroll">GALLERY</a></li>
@@ -82,7 +84,7 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-                <h1 class="text-uppercase">Tentang Web Ini</h1>
+                <h1 class="text-uppercase">About</h1>
             </div>
             <div class="col-md-6 col-sm-6">
                 <h3 class="text-uppercase padding-bottom-10">Kenapa Kuliner Rempoa?</h3>
@@ -91,7 +93,7 @@
                 <p>Harapannya, web ini dapat membantu masyarakat menemukan pilihan kuliner yang sesuai dengan kebutuhan mereka secara mudah dan cepat.</p>
             </div>
             <div class="col-md-6 col-sm-6">
-                <img src="<?=base_url()?>assets/web/images/about-img1.jpg" class="img-responsive img-bordered img-about" alt="about img">
+                <img src="<?=base_url()?>assets/web/images/kuliner.jpg" class="img-responsive img-bordered img-about" alt="about img">
             </div>
         </div>
     </div>
@@ -141,7 +143,7 @@
 									<h4 class="modal-title" id="modal-nama"></h4>
 							</div>
 							<div class="modal-body">
-									<img id="modal-foto" src="" class="img-responsive" style="margin-bottom:15px; max-height:250px; object-fit:cover; width:100%;">
+									<img id="modal-foto" src="" class="img-responsive" style="margin-bottom:15px; object-fit:cover; width:100%;">
 									<p><strong>Kategori:</strong> <span id="modal-kategori"></span></p>
 									<p><strong>Alamat:</strong> <span id="modal-alamat"></span></p>
 									<p><strong>Menu:</strong> <span id="modal-menu"></span></p>
@@ -225,15 +227,15 @@
 							<!-- Anggota 1 -->
 							<div class="col-md-6 col-sm-6">
 									<div class="gallery-wrapper text-center" style="padding: 30px;">
-											<img src="<?=base_url()?>assets/web/images/profile1.jpg" class="img-responsive img-bordered" style="width:150px; height:150px; object-fit:cover; border-radius:50%; margin: 0 auto 15px auto;" alt="Foto Anggota 1">
+											<img src="<?=base_url()?>assets/web/images/naufal.jpeg" class="img-responsive img-bordered" style="width:150px; height:150px; object-fit:cover; border-radius:50%; margin: 0 auto 15px auto;" alt="Foto Anggota 1">
 											<h3>Muhammad Naufal Fuadi</h3>
 											<h5>NIM: 11230930000070</h5>
 											<p>Program Studi Sistem Informasi</p>
 											<p>UIN Syarif Hidayatullah Jakarta</p>
 											<ul class="social-icon" style="margin-top:10px;">
-                        <li><a href="mailto:janedoe@gmail.com" class="fa fa-envelope"></a></li>
-                        <li><a href="https://instagram.com/janedoe" target="_blank" class="fa fa-instagram"></a></li>
-                        <li><a href="https://github.com/janedoe" target="_blank" class="fa fa-github"></a></li>
+                        <li><a href="mailto:naufal.fuadi23@mhs.uinjkt.ac.id" class="fa fa-envelope"></a></li>
+                        <li><a href="https://instagram.com/naufal_puadi" target="_blank" class="fa fa-instagram"></a></li>
+                        <li><a href="https://github.com/naufalfuadi" target="_blank" class="fa fa-github"></a></li>
                     </ul>
 									</div>
 							</div>
@@ -241,15 +243,15 @@
 							<!-- Anggota 2 -->
 							<div class="col-md-6 col-sm-6">
 									<div class="gallery-wrapper text-center" style="padding: 30px;">
-											<img src="<?=base_url()?>assets/web/images/profile1.jpg" class="img-responsive img-bordered" style="width:150px; height:150px; object-fit:cover; border-radius:50%; margin: 0 auto 15px auto;" alt="Foto Anggota 1">
+											<img src="<?=base_url()?>assets/web/images/hasina.jpeg" class="img-responsive img-bordered" style="width:150px; height:150px; object-fit:cover; border-radius:50%; margin: 0 auto 15px auto;" alt="Foto Anggota 1">
 											<h3>Mahjoba Hasina Wardak</h3>
 											<h5>NIM: 11230930000122</h5>
 											<p>Program Studi Sistem Informasi</p>
 											<p>UIN Syarif Hidayatullah Jakarta</p>
 											<ul class="social-icon" style="margin-top:10px;">
-                        <li><a href="mailto:janedoe@gmail.com" class="fa fa-envelope"></a></li>
-                        <li><a href="https://instagram.com/janedoe" target="_blank" class="fa fa-instagram"></a></li>
-                        <li><a href="https://github.com/janedoe" target="_blank" class="fa fa-github"></a></li>
+                        <li><a href="mailto:hasina.wardak23@mhs.uinjkt.ac.id" class="fa fa-envelope"></a></li>
+                        <li><a href="https://instagram.com/whereishasina" target="_blank" class="fa fa-instagram"></a></li>
+                        <li><a href="https://github.com/mhwardak18-create" target="_blank" class="fa fa-github"></a></li>
                     </ul>
 									</div>
 							</div>
@@ -393,6 +395,17 @@
 						$('#modal-layanan').text($(this).data('layanan'));
 						$('#modal-telp').text($(this).data('telp'));
 						$('#modal-rating').text($(this).data('rating'));
+				});
+		});
+	</script>
+	<script>
+		$(document).ready(function(){
+				$('a.smoothScroll').on('click', function(e){
+						e.preventDefault();
+						var target = $(this).attr('href');
+						$('html, body').animate({
+								scrollTop: $(target).offset().top - 70
+						}, 500);
 				});
 		});
 	</script>

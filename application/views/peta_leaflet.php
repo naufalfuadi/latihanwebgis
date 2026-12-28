@@ -249,7 +249,18 @@
         return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
       }, 
       onEachFeature: function( feature, layer ){ 
-        layer.bindPopup("Kota " + feature.properties.nama_kota) 
+        layer.bindPopup(
+          "<b>Kota " + feature.properties.nama_kota + "</b><br>" +
+          "<b>Provinsi:</b> " + feature.properties.nama_prov + "<br>" +
+          "<b>Kode Kota:</b> " + feature.properties.kode_kota + "<br>" +
+          "<b>Luas:</b> " + feature.properties.luas_km2 + " km²<br>" +
+          "<b>Jumlah Kecamatan:</b> " + feature.properties.jml_kec + "<br>" +
+          "<b>Jumlah Kelurahan:</b> " + feature.properties.jml_kel + "<br>" +
+          "<b>Jumlah Penduduk:</b> " + feature.properties.jml_pend.toLocaleString() + " jiwa<br>" +
+          "<b>Kepadatan:</b> " + feature.properties.kepadatan + " jiwa/km²<br>" +
+          "<b>Rasio Jenis Kelamin:</b> " + feature.properties.rasio_jk + "<br>" +
+          "<b>Laju Pertumbuhan:</b> " + feature.properties.laju_pert + "%"
+        );
       } 
     }).addTo(tangerangselatan); 
   }); 
@@ -285,7 +296,19 @@
         return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
       }, 
       onEachFeature: function( feature, layer ){ 
-        layer.bindPopup("Kecamatan " + feature.properties.nama_kec) 
+        layer.bindPopup(
+          "<b>Kecamatan " + feature.properties.nama_kec + "</b><br>" +
+          "<b>Kode Kecamatan:</b> " + feature.properties.kode_kec + "<br>" +
+          "<b>Kota:</b> " + feature.properties.nama_kota + "<br>" +
+          "<b>Provinsi:</b> " + feature.properties.nama_prov + "<br>" +
+          "<b>Luas:</b> " + feature.properties.luas_km2 + " km²<br>" +
+          "<b>Jumlah Kelurahan:</b> " + feature.properties.jml_kel + "<br>" +
+          "<b>Jumlah Penduduk:</b> " + feature.properties.jml_pend.toLocaleString() + " jiwa<br>" +
+          "<b>Kepadatan:</b> " + feature.properties.kepadatan + " jiwa/km²<br>" +
+          "<b>Rasio Jenis Kelamin:</b> " + feature.properties.rasio_jk + "<br>" +
+          "<b>Laju Pertumbuhan:</b> " + feature.properties.laju_pert + "%"
+        );
+
       } 
     }).addTo(ciputattimur); 
   }); 
@@ -321,7 +344,19 @@
         return { color: "#999", weight: 1, fillColor: fillColor, fillOpacity: .6 }; 
       }, 
       onEachFeature: function( feature, layer ){ 
-        layer.bindPopup("Kelurahan " + feature.properties.nama_kel) 
+        layer.bindPopup(
+          "<b>Kelurahan " + feature.properties.nama_kel + "</b><br>" +
+          "<b>Kode Kelurahan:</b> " + feature.properties.kode_kel + "<br>" +
+          "<b>Kecamatan:</b> " + feature.properties.nama_kec + "<br>" +
+          "<b>Kota:</b> " + feature.properties.nama_kota + "<br>" +
+          "<b>Provinsi:</b> " + feature.properties.nama_prov + "<br>" +
+          "<b>Kode Pos:</b> " + feature.properties.kode_pos + "<br>" +
+          "<b>Luas:</b> " + feature.properties.luas_km2 + " km²<br>" +
+          "<b>Jumlah Penduduk:</b> " + feature.properties.jml_pend.toLocaleString() + " jiwa<br>" +
+          "<b>Kepadatan:</b> " + feature.properties.kepadatan + " jiwa/km²<br>" +
+          "<b>Jumlah RW:</b> " + feature.properties.jml_rw
+        );
+
       } 
     }).addTo(rempoa); 
   }); 
